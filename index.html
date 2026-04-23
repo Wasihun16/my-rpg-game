@@ -7,114 +7,187 @@
     
     <style>
         /* --- GLOBAL STYLES --- */
+        /* Targets the main body of the webpage */
         body {
-            /* Background gradient for the whole game */
+            /* Creates a blue-to-green gradient background for the whole page */
             background: linear-gradient(to bottom, #87CEEB, #32CD32);
+            /* Sets the body height to 100% of the viewport (screen) height */
             height: 100vh;
+            /* Removes the default invisible margins around the page */
             margin: 0;
+            /* Sets the default font to Arial */
             font-family: Arial, sans-serif;
-            /* Flexbox keeps the screens centered */
+            /* Uses Flexbox to easily center content */
             display: flex;
+            /* Centers content horizontally */
             justify-content: center;
+            /* Centers content vertically */
             align-items: center;
         }
 
         /* --- SCREEN 1: SELECTION STYLES --- */
+        /* Styles the character selection images */
         .char-choice {
+            /* Sets the width of the selectable characters to 120 pixels */
             width: 120px;
+            /* Changes the mouse cursor to a pointing hand when hovering over them */
             cursor: pointer;
+            /* Adds a semi-transparent white background behind the character */
             background-color: rgba(255, 255, 255, 0.5);
+            /* Makes the background a perfect circle */
             border-radius: 50%;
+            /* Adds 10 pixels of space inside the circle */
             padding: 10px;
+            /* Adds 10 pixels of space outside the circle to separate them */
             margin: 10px;
+            /* Makes any size changes (like hovering) happen smoothly over 0.2 seconds */
             transition: transform 0.2s;
         }
+        /* What happens when the mouse hovers over a character */
         .char-choice:hover {
-            /* Grows the image when hovered */
+            /* Scales (grows) the image to 120% of its normal size */
             transform: scale(1.2); 
+            /* Makes the background circle less transparent (brighter) */
             background-color: rgba(255, 255, 255, 0.9);
         }
 
         /* --- SCREEN 2: MAP STYLES --- */
+        /* Styles the container holding the map */
         #map-container {
-            /* Hides the map screen at the very beginning */
+            /* Hides this screen completely when the game first loads */
             display: none; 
+            /* Centers the instruction text above the map */
             text-align: center;
         }
+        /* Styles the actual green map box */
         #map {
+            /* Sets map width to 400 pixels */
             width: 400px;
+            /* Sets map height to 400 pixels */
             height: 400px;
             
             /* --- NEW: Retro Grass Tile Pattern! --- */
-            background-color: #4CAF50; /* Base green color */
+            /* Sets a base dark green color */
+            background-color: #4CAF50; 
+            /* Uses overlapping CSS gradients to draw diagonal checkerboard tiles */
             background-image: 
                 linear-gradient(45deg, #43a047 25%, transparent 25%, transparent 75%, #43a047 75%, #43a047),
                 linear-gradient(45deg, #43a047 25%, transparent 25%, transparent 75%, #43a047 75%, #43a047);
-            background-size: 40px 40px; /* Size of the grass squares */
+            /* Sets the size of each grass square to 40x40 pixels */
+            background-size: 40px 40px; 
+            /* Offsets the second gradient to create the checkerboard look */
             background-position: 0 0, 20px 20px;
             /* -------------------------------------- */
 
+            /* Adds a 5 pixel solid white border around the map */
             border: 5px solid white;
+            /* Curves the corners of the map box */
             border-radius: 10px;
+            /* CRITICAL: Allows the player to move relative to inside this box */
             position: relative; 
+            /* Hides any part of the player that tries to walk outside the box */
             overflow: hidden; 
+            /* Adds a dark drop-shadow behind the map for a 3D effect */
             box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+            /* Centers the map horizontally inside its container */
             margin: 0 auto;
         }
+        /* Styles the player character walking on the map */
         #map-player {
+            /* Shrinks the player to 50 pixels wide */
             width: 50px;
+            /* CRITICAL: Allows JavaScript to move the player freely via Top/Left coordinates */
             position: absolute; 
-            top: 175px; /* Starts in the middle of the map (400/2 - 25) */
+            /* Starts the player in the vertical center of the map */
+            top: 175px; 
+            /* Starts the player in the horizontal center of the map */
             left: 175px; 
+            /* Makes the player glide smoothly between steps instead of teleporting */
             transition: top 0.1s, left 0.1s; 
         }
 
         /* --- SCREEN 3: BATTLE STYLES --- */
+        /* Styles the battle screen container */
         #battle-screen {
-            /* Hides the battle screen at the beginning */
+            /* Hides the battle screen when the game first loads */
             display: none; 
+            /* Takes up 100% of available width */
             width: 100%;
+            /* Prevents the battle screen from stretching wider than 600 pixels */
             max-width: 600px;
         }
+        /* Styles all buttons on the screen */
         button {
+            /* Adds padding inside the buttons */
             padding: 10px 20px;
+            /* Sets the text size */
             font-size: 16px;
+            /* Makes the text bold */
             font-weight: bold;
+            /* Rounds the edges of the buttons completely */
             border-radius: 25px;
+            /* Changes cursor to a pointing hand */
             cursor: pointer;
+            /* Adds space between the buttons */
             margin: 5px;
+            /* Adds a small shadow beneath the buttons */
             box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            /* Makes the pressing animation smooth */
             transition: transform 0.1s;
         }
-        button:active { transform: scale(0.90); }
+        /* What happens when you physically click/press the button down */
+        button:active { 
+            /* Shrinks the button slightly to simulate a physical press */
+            transform: scale(0.90); 
+        }
+        /* Specific color for Attack button */
         #attack-btn { background-color: #ff4c4c; color: white; }
+        /* Specific color for Heal button */
         #heal-btn { background-color: #4CAF50; color: white; }
+        /* Specific color for Special button */
         #special-btn { background-color: #9c27b0; color: white; }
 
         /* --- ANIMATIONS --- */
+        /* Defines the animation for the player dashing right to attack */
         @keyframes dashRight {
+            /* Starts at normal position */
             0% { transform: translateX(0); }
+            /* Dashes 100 pixels to the right at the halfway point */
             50% { transform: translateX(100px); }
+            /* Returns to normal position at the end */
             100% { transform: translateX(0); } 
         }
+        /* CSS class to attach the dashRight animation to the player */
         .anim-player-attack { animation: dashRight 0.3s ease-in-out; }
 
+        /* Defines the animation for the boss dashing left to attack */
         @keyframes dashLeft {
             0% { transform: translateX(0); }
+            /* Dashes 100 pixels to the left */
             50% { transform: translateX(-100px); }
             100% { transform: translateX(0); } 
         }
+        /* CSS class to attach the dashLeft animation to the boss */
         .anim-boss-attack { animation: dashLeft 0.3s ease-in-out; }
 
+        /* Defines the shaking animation for taking damage */
         @keyframes takeDamage {
+            /* Starts normal, applies a red glowing filter */
             0% { transform: translateX(0); filter: drop-shadow(0 0 20px red); }
+            /* Shakes left */
             20% { transform: translateX(-10px); }
+            /* Shakes right */
             40% { transform: translateX(10px); filter: drop-shadow(0 0 20px red); }
+            /* Shakes left */
             60% { transform: translateX(-10px); }
+            /* Shakes right */
             80% { transform: translateX(10px); }
+            /* Returns to normal and removes red filter */
             100% { transform: translateX(0); filter: none; }
         }
+        /* CSS class to attach the takeDamage animation */
         .anim-damage { animation: takeDamage 0.4s; }
+    /* Closes the CSS styling block */
     </style>
 </head>
 
@@ -138,12 +211,13 @@
 
     <div id="battle-screen">
         <div style="display: flex; justify-content: space-around; text-align: center; margin-bottom: 20px;">
+            
             <div style="width: 45%;">
                 <h1 id="player-health">100</h1>
                 <div style="width: 100%; border: 2px solid black; margin: 0 auto 10px auto;">
                     <div id="player-bar" style="height: 20px; background-color: green; transition: width 0.3s; width: 100%;"></div>
                 </div>
-                <img id="hero-img" src="" alt="Hero" style="width: 150px  ; transform: scaleX(-2)";>
+                <img id="hero-img" src="" alt="Hero" style="width: 150px; transform: scaleX(-1);">
             </div>
 
             <div style="width: 45%;">
@@ -166,6 +240,7 @@
 
 <script>
     // === HTML ELEMENT VARIABLES ===
+    // Grabbing references to HTML elements so JavaScript can modify them
     const selectionScreen = document.getElementById("selection-screen");
     const mapContainer = document.getElementById("map-container");
     const battleScreen = document.getElementById("battle-screen");
@@ -183,6 +258,7 @@
     const restartBtn = document.getElementById("restart-btn"); 
 
     // === SOUND VARIABLES ===
+    // Loads sound effects from the internet and sets their volumes
     const walkSound = new Audio("https://actions.google.com/sounds/v1/cartoon/pop.ogg"); walkSound.volume = 0.2;
     const bonkSound = new Audio("https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"); bonkSound.volume = 0.4;
     const punchSound = new Audio("https://actions.google.com/sounds/v1/punches/punch_heavy_short.ogg");
@@ -190,174 +266,226 @@
     const explosionSound = new Audio("https://actions.google.com/sounds/v1/weapons/explosion_impact.ogg");
 
     // === GAME STATE VARIABLES ===
-    // Keeps track of if we are currently fighting so we can disable walking
+    // Tracks if a battle is happening so player can't walk around
     let isBattling = false; 
-    let playerX = 175; // Map X start
-    let playerY = 175; // Map Y start
-    const speed = 20;  // Map speed
+    // Player's horizontal position on the map
+    let playerX = 175; 
+    // Player's vertical position on the map
+    let playerY = 175; 
+    // How many pixels the player moves per key press
+    const speed = 20;  
+    // Player's starting hit points
     let playerHp = 100;
+    // Boss's starting hit points
     let bossHp = 50;
+    // Tracks if special attack has been used in current battle
     let specialUsed = false; 
 
     // === 1. CHARACTER SELECTION FUNCTION ===
-    // Triggered when a character image is clicked on Screen 1
+    // Triggered by HTML onclick. Receives the URL of the clicked image
     function selectCharacter(imageUrl) {
-        // Sets the map character to the chosen image
+        // Sets the map player image to the chosen character
         mapPlayer.src = imageUrl;
-        // Sets the battle character to the chosen image
+        // Sets the battle hero image to the chosen character
         heroImg.src = imageUrl;
         
-        // Hides selection screen
+        // Hides the character selection screen
         selectionScreen.style.display = "none";
-        // Shows the map screen!
+        // Shows the map exploration screen
         mapContainer.style.display = "block";
     }
 
     // === 2. WALKING & ENCOUNTER FUNCTION ===
-    // Listens for arrow keys
+    // Listens for any key pressed on the keyboard
     document.addEventListener("keydown", function(event) {
-        // If we are currently in a battle OR if the map isn't visible, ignore the keyboard!
+        // If we are battling or the map isn't visible, ignore key presses
         if (isBattling === true || mapContainer.style.display !== "block") {
             return; 
         }
 
+        // Temporary variables to test where player WANTS to move
         let nextX = playerX;
         let nextY = playerY;
 
+        // Determine which key was pressed and adjust temporary coordinates
         if (event.key === "ArrowRight") { nextX += speed; }
         else if (event.key === "ArrowLeft") { nextX -= speed; }
         else if (event.key === "ArrowDown") { nextY += speed; }
         else if (event.key === "ArrowUp") { nextY -= speed; }
-        else { return; }
+        else { return; } // If a non-arrow key was pressed, do nothing
 
-        // Map borders (400px map - 50px player = 350px max limit)
+        // Boundary Check: Ensure next step isn't outside the 400x400 map (accounting for 50px player)
         if (nextX < 0 || nextX > 350 || nextY < 0 || nextY > 350) {
+            // If hitting a wall, play the bonk sound
             bonkSound.currentTime = 0;
             bonkSound.play();
         } else {
+            // If movement is safe, play the walk sound
             walkSound.currentTime = 0;
             walkSound.play();
+            // Update the real coordinates
             playerX = nextX;
             playerY = nextY;
 
             // --- THE ENCOUNTER MECHANIC ---
-            // Generates a random number between 0.00 and 1.00. 
-            // If it is less than 0.10, that is a 10% chance!
+            // Generates a random number. If less than 0.10 (10% chance)
             if (Math.random() < 0.10) {
-                // If the 10% hits, trigger the battle function!
+                // Trigger the battle phase!
                 triggerBattle();
             }
         }
 
-        // Update player position visually
+        // Apply new coordinates to the visual CSS position of the player
         mapPlayer.style.left = playerX + "px";
         mapPlayer.style.top = playerY + "px";
     });
 
     // === 3. TRIGGER BATTLE FUNCTION ===
-    // Swaps from the Map to the Battlefield
+    // Switches screens and resets battle variables
     function triggerBattle() {
-        // Locks the controls so arrow keys don't work anymore
+        // Lock map movement
         isBattling = true;
         
-        // Hides the map
+        // Hide Map screen, Show Battle screen
         mapContainer.style.display = "none";
-        // Shows the battlefield
         battleScreen.style.display = "block";
         
-        // Resets the boss health for a fresh fight
+        // Reset boss health for a new fight
         bossHp = 50;
         bossHealth.innerText = bossHp;
         bossBar.style.width = "100%";
+        // Reset the special attack so it can be used once per fight
+        specialUsed = false;
+        // Update the log text
         gameStatus.innerText = "A Wild Mewtwo Appeared!";
         
-        // Ensure buttons are visible
+        // Make sure combat buttons are visible and restart button is hidden
         attackBtn.style.display = "inline-block";
         healBtn.style.display = "inline-block";
         specialBtn.style.display = "inline-block";
         restartBtn.style.display = "none";
     }
 
-    // === 4. BATTLE LOGIC (From previous game) ===
+    // === 4. BATTLE LOGIC ===
+    // Function to handle win/loss state
     function endGame(message) {
+        // Display win/loss message
         gameStatus.innerText = message;
+        // Hide all combat buttons
         attackBtn.style.display = "none";
         healBtn.style.display = "none";
         specialBtn.style.display = "none";
+        // Show the button to go back to the map
         restartBtn.style.display = "inline-block"; 
     }
 
+    // Function for the Boss to attack the player
     function bossTurn() {
+        // Wait 1 second (1000ms) before the boss attacks
         setTimeout(function() {
+            // Apply dash animation to boss
             bossImg.classList.add("anim-boss-attack");
+            // Remove animation class after it finishes
             setTimeout(() => bossImg.classList.remove("anim-boss-attack"), 300);
 
+            // Calculate random boss damage between 8 and 18
             let damage = Math.floor(Math.random() * 11) + 8;
+            // Subtract damage from player health
             playerHp -= damage;
+            // Prevent health from going below zero
             if (playerHp < 0) playerHp = 0;
             
+            // Play punch sound
             punchSound.currentTime = 0; punchSound.play(); 
+            // Apply red shaking animation to player
             heroImg.classList.add("anim-damage");
             setTimeout(() => heroImg.classList.remove("anim-damage"), 400);
             
+            // Update visual health numbers and health bar width
             playerHealth.innerText = playerHp;
             playerBar.style.width = playerHp + "%";
 
+            // Check if player died
             if (playerHp <= 0) endGame("GAME OVER. You blacked out. 💀"); 
+            // If player survived, update the log
             else gameStatus.innerText = `Boss hit you for ${damage} damage!`;
-        }, 1000);
+        }, 1000); // 1 second delay
     }
 
+    // Event listener for Player clicking Attack
     attackBtn.addEventListener("click", function() {
+        // Apply dash animation to player
         heroImg.classList.add("anim-player-attack");
         setTimeout(() => heroImg.classList.remove("anim-player-attack"), 300);
 
+        // Calculate random player damage between 5 and 15
         let damage = Math.floor(Math.random() * 11) + 5;
+        // Subtract damage from boss health
         bossHp -= damage; 
         if (bossHp < 0) bossHp = 0;
 
+        // Play punch sound and apply shake animation to boss
         punchSound.currentTime = 0; punchSound.play(); 
         bossImg.classList.add("anim-damage");
         setTimeout(() => bossImg.classList.remove("anim-damage"), 400);
 
+        // Update visual boss health and bar width (boss max HP is 50, so multiply by 2 for percentage)
         bossHealth.innerText = bossHp;
         bossBar.style.width = (bossHp * 2) + "%"; 
         
+        // Check if boss died
         if (bossHp <= 0) endGame("You Win! The wild Mewtwo fainted! 🏆"); 
+        // If boss survived, trigger boss's turn
         else {
             gameStatus.innerText = `You attacked for ${damage} damage!`;
             bossTurn(); 
         }  
     });
 
+    // Event listener for Player clicking Heal
     healBtn.addEventListener("click", function() {
+        // Play healing sound
         healSound.currentTime = 0; healSound.play();
+        // Add 20 HP to player
         playerHp += 20;
+        // Prevent health from going over 100
         if (playerHp > 100) playerHp = 100;
         
+        // Update visual health bar
         playerHealth.innerText = playerHp;
         playerBar.style.width = playerHp + "%";
+        // Update text log
         gameStatus.innerText = "Healed 20 HP! 🧪";
+        // End player turn, trigger boss turn
         bossTurn(); 
     });
 
+    // Event listener for Player clicking Special Attack
     specialBtn.addEventListener("click", function() {
+        // Check if special has NOT been used yet
         if (!specialUsed) {
+            // Apply dash animation
             heroImg.classList.add("anim-player-attack");
             setTimeout(() => heroImg.classList.remove("anim-player-attack"), 300);
 
+            // Calculate massive random damage between 30 and 40
             let damage = Math.floor(Math.random() * 11) + 30;
             bossHp -= damage;
             if (bossHp < 0) bossHp = 0;
 
+            // Play explosion sound and shake boss
             explosionSound.currentTime = 0; explosionSound.play();
             bossImg.classList.add("anim-damage");
             setTimeout(() => bossImg.classList.remove("anim-damage"), 400);
 
+            // Update boss health bar
             bossHealth.innerText = bossHp;
             bossBar.style.width = (bossHp * 2) + "%"; 
+            
+            // Mark special attack as used so it can't be clicked again
             specialUsed = true; 
             
+            // Check if boss died
             if (bossHp <= 0) endGame("BOOM! The wild Mewtwo fainted! 🌟"); 
             else {
                 gameStatus.innerText = `Special attacked for ${damage}!`;
@@ -367,21 +495,20 @@
     });
 
     // === 5. RETURN TO MAP FUNCTION ===
-    // What happens when the battle is over and they click "Return to Map"
+    // Event listener for when battle is over and player clicks Return
     restartBtn.addEventListener("click", function() {
-        // Unlocks keyboard controls so they can walk again
+        // Unlock keyboard movement
         isBattling = false;
         
-        // If they died, heal them back to 100 so they can keep playing
+        // If player died, automatically revive them to 100 HP to keep playing
         if (playerHp <= 0) {
             playerHp = 100;
             playerHealth.innerText = playerHp;
             playerBar.style.width = "100%";
         }
 
-        // Hides the battle screen
+        // Hide Battle screen, Show Map screen
         battleScreen.style.display = "none";
-        // Shows the map screen again!
         mapContainer.style.display = "block";
     });
 </script>
