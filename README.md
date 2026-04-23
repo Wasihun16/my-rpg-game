@@ -28,7 +28,7 @@ Welcome to the Ultimate Web RPG! This is a responsive, browser-based 2D Role-Pla
 * **JavaScript (Vanilla):** DOM manipulation, event listeners, math/randomization, health tracking, and game state logic.
 
 ## 🚀 Play the Game
-*(Note: Put your GitHub Pages live link right here so people can click it! Example: `https://yourusername.github.io/your-repo-name/`)*
 
+wasihun16.github.io/my-rpg-game/ 
 ---
 *Created with passion and lots of code!* 💻🔥
